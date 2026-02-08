@@ -1,0 +1,52 @@
+@startuml
+skinparam linetype ortho
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+left to right direction
+
+actor "User" as user
+rectangle "Client" as client {
+  component "Web App\n(React)" as webapp
+  component "Browser Extension" as extension
+}
+
+rectangle "Backend" as backend {
+  component "Flask API\n(App Factory)" as flask
+  component "Auth / JWT\n(flask-jwt-extended)" as auth
+
+  package "Core Routes" as routes {
+    [Profile] as route_profile
+    [Resume Analysis] as route_resume
+    [Tailored Answers] as route_answers
+    [Autofill] as route_autofill
+    [Dashboard / Applications] as route_dashboard
+  }
+
+  component "AI Service Layer\n(ai_service.py)" as ai_service
+  component "OpenAI Client\n(openai_client.py)" as openai_client
+}
+
+database "PostgreSQL\n(SQLAlchemy models)" as postgres
+component "OpenAI API" as openai_api
+
+user --> webapp : Interact
+user --> extension : Autofill action
+
+webapp --> flask : HTTPS API requests
+extension --> flask : HTTPS API requests
+
+flask --> auth : Validate JWT
+flask --> routes : Dispatch
+
+route_profile --> postgres : Read/write user + profile_json
+route_dashboard --> postgres : Read applications\nBuild pipeline
+route_resume --> ai_service : Analyze resume
+route_answers --> ai_service : Generate answer
+route_autofill --> ai_service : Generate autofill
+
+ai_service --> openai_client : Call LLM
+openai_client --> openai_api : OpenAI responses API
+ai_service --> postgres : Log AI calls
+
+@enduml
