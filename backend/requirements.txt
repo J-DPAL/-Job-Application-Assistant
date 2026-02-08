@@ -1,0 +1,13 @@
+Flask  # Core web framework for REST APIs
+Flask-SQLAlchemy  # Flask integration for SQLAlchemy
+Flask-Cors  # Enable CORS for cross-origin requests
+Flask-Limiter  # Rate limiting for API endpoints
+flask-jwt-extended  # JWT authentication support
+SQLAlchemy  # Database ORM for PostgreSQL integration
+psycopg2-binary  # PostgreSQL driver
+python-dotenv  # Load environment variables from .env
+openai  # OpenAI API client for AI integrations
+jsonschema  # Validate AI JSON outputs against schemas
+pdfplumber  # PDF text extraction for resume uploads
+python-docx  # DOCX text extraction for resume uploads
+ruff  # Linting and formatting
